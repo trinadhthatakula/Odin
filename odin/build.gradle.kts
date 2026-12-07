@@ -72,7 +72,7 @@ val bcvApiFileName = "odin.api"
 val bcvWorkerClasspath: Configuration = configurations.detachedConfiguration(
     dependencies.create("org.ow2.asm:asm:9.11.1"),
     dependencies.create("org.ow2.asm:asm-tree:9.11.1"),
-    dependencies.create("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21"),
+    dependencies.create("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0"),
 )
 
 val apiBuild = tasks.register<KotlinApiBuildTask>("apiBuild") {
