@@ -98,7 +98,8 @@ block in `.github/workflows/publish.yml`.
 
 ## Provenance and GitHub release notes
 
-The production workflow attests the verified release AAR before the Maven upload.
+The production workflow attests the release AAR only after the Maven publishing task succeeds.
+If attestation fails, check Central before retrying because the version may already be published.
 Download the published AAR from Central and verify the bytes with
 `gh attestation verify <path-to-aar> --repo trinadhthatakula/Odin`.
 Investigate any mismatch before announcing the release.

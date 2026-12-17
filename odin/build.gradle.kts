@@ -4,7 +4,7 @@ import kotlinx.validation.KotlinApiCompareTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("org.jetbrains.dokka") version "2.3.1"
+    alias(libs.plugins.dokka)
     alias(libs.plugins.android.library)
     alias(libs.plugins.vanniktech.maven.publish)
     alias(libs.plugins.binary.compatibility.validator)

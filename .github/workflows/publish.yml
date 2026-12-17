@@ -32,11 +32,6 @@ jobs:
       - name: Verify release
         run: ./gradlew :odin:testDebugUnitTest :odin:lintDebug :odin:assembleRelease :odin:apiCheck --stacktrace
 
-      - name: Attest release AAR
-        uses: actions/attest@v4
-        with:
-          subject-path: odin/build/outputs/aar/odin-release.aar
-
       - name: Publish to Maven Central
         run: ./gradlew publishToMavenCentral --no-configuration-cache --stacktrace
         env:
@@ -44,3 +39,8 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
+
+      - name: Attest release AAR
+        uses: actions/attest@v4
+        with:
+          subject-path: odin/build/outputs/aar/odin-release.aar
