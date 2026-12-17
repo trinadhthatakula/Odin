@@ -74,6 +74,10 @@ Example prompts for agents that support `$odin`:
 - “Use $odin to integrate Odin into this Android app using its existing dependency injection setup.”
 - “Use $odin to check whether our Odin version supports context-aware initializers and migrate our builders while preserving existing callbacks.”
 
+## Follow-ups
+
+- **NIO file system** — intended to release as a separate artifact in the near future - `odin-nio`.
+
 ## Community
 
 Ask questions in [Discussions](https://github.com/trinadhthatakula/Odin/discussions)
