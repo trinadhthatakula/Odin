@@ -127,3 +127,29 @@ suspend fun readRecentLogLines(consume: (String, Boolean) -> Unit) {
 The backing channel is unlimited so pipes keep draining. Choose bounded output and a consumer
 that keeps up. `take()`, `first()` or cancellation stops observation while execution continues.
 An indefinite stream on the shared shell needs a separate lifetime/shutdown/memory contract.
+
+## Context-aware shell initialization
+
+Builds after 1.1.0 add `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)`.
+Verify the resolved artifact includes both methods before using them. Configure the default
+builder once in `Application.onCreate()` after `super.onCreate()` and before first shell access
+(check startup `ContentProvider`s too), preserving existing flags, timeouts, commands and
+initializer order:
+
+```kotlin
+Shell.setDefaultBuilder(
+    Shell.Builder.create()
+        .setContext(this)
+        .setInitializers(AppInitializer::class.java)
+)
+```
+
+`setContext(context)` immediately stores `context.applicationContext` for process-wide Odin
+utilities (latest explicit setting wins; a null `applicationContext` throws
+`IllegalArgumentException`). Dispatch of `onInit(context, shell)` is builder-local: builders
+without `setContext` still invoke only `onInit(shell)`. By default `onInit(context, shell)`
+delegates to `onInit(shell)`, so existing one-argument initializers work unchanged; when
+overriding both, avoid double-running old logic unless calling `super.onInit(context, shell)`
+intentionally. Java uses `AppInitializer.class` and
+`public boolean onInit(Context context, Shell shell)`. See `docs/MIGRATION.md` for rollout and
+method-reference disambiguation details.

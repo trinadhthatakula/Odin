@@ -47,9 +47,10 @@ Use the app's registered Application class. Check startup providers for earlier
 shell access. Java callers use the same builder chain with `AppInitializer.class`
 and override `public boolean onInit(Context context, Shell shell)`.
 
-- The setter immediately stores the application context for process-wide Odin
-  utilities. The latest explicit setting wins. A null application context throws
-  `IllegalArgumentException`, so configure after application attachment.
+- The setter immediately stores `context.applicationContext` for process-wide Odin
+  utilities. The latest explicit setting wins. If `context.applicationContext` is
+  null, `setContext` throws `IllegalArgumentException`, so configure after
+  application attachment.
 - Each configured builder retains its own application context for callbacks.
   Other builders still invoke only `onInit(shell)`. A context-only override
   will be skipped there. Configure every builder that needs it, or override

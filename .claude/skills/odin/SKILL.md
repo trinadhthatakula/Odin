@@ -66,6 +66,9 @@ Do not declare revocation from arbitrary command failure or a permission-denied 
 Startup publishes only after handshake/initializers complete under one builder deadline.
 Initializers must cooperate with interruption; arbitrary non-cooperative application code cannot
 be forcibly stopped safely. One cancelled waiter does not cancel shared startup or refresh.
+For builds with `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)` (post-1.1.0),
+configure `setContext` in `Application.onCreate()` before first shell access; see
+[shell recipes](references/shell-recipes.md#context-aware-shell-initialization) and `docs/MIGRATION.md`.
 
 Complete the integration and report resolved version/source, validation results and device limits.
 Skill use does not expand the user's task into publishing a library or releasing their app;

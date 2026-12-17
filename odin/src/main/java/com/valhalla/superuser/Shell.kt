@@ -166,6 +166,9 @@ public abstract class Shell : Closeable {
         /**
          * Supply application context for this builder's initializers and immediately
          * configure Odin's process-wide context. Call before building any shells.
+         * @param context any [Context] whose `applicationContext` is available.
+         * @return this Builder object for chaining of calls.
+         * @throws IllegalArgumentException if `context.applicationContext` is `null`.
          */
         public fun setContext(context: Context): Builder = apply {
             (this as BuilderImpl).initializerContext = Utils.setContext(context)
@@ -423,10 +426,12 @@ public abstract class Shell : Closeable {
     public open class Initializer {
         /**
          * Called only for builders configured with [Builder.setContext].
-         * Delegates to the original callback by default. Returning false aborts startup.
+         * Delegates to [onInit] (`onInit(shell)`) by default.
+         * @param context the normalized application [Context] configured on the builder.
+         * @param shell the newly constructed shell.
+         * @return `false` when initialization fails, otherwise `true`.
          */
         public open fun onInit(context: Context, shell: Shell): Boolean = onInit(shell)
-
 
         /**
          * Called when a new shell is constructed.

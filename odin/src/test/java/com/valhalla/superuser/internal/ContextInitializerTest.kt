@@ -26,6 +26,25 @@ class ContextInitializerTest {
         }
     }
 
+    class ContextOnly : Shell.Initializer() {
+        override fun onInit(context: Context, shell: Shell): Boolean {
+            calls.add(context)
+            return true
+        }
+    }
+
+    class DelegatingBoth : Shell.Initializer() {
+        override fun onInit(shell: Shell): Boolean {
+            calls.add(null)
+            return true
+        }
+
+        override fun onInit(context: Context, shell: Shell): Boolean {
+            calls.add(context)
+            return super.onInit(context, shell)
+        }
+    }
+
     companion object {
         private val calls = mutableListOf<Context?>()
     }
@@ -46,6 +65,51 @@ class ContextInitializerTest {
             Shell.Builder.create().setInitializers(Legacy::class.java)
                 .build(ProcessBuilder("/bin/sh").start()).close()
             assertEquals(3, calls.size)
+        } finally {
+            Utils.context = previous
+            calls.clear()
+        }
+    }
+
+    @Test fun nullApplicationContextThrowsAndPreservesExistingContext() {
+        val previous = Utils.context
+        try {
+            val app = App()
+            Shell.Builder.create().setContext(app)
+            assertFailsWith<IllegalArgumentException> {
+                Shell.Builder.create().setContext(ContextWrapper(null))
+            }
+            assertSame(app, Utils.getContext())
+        } finally {
+            Utils.context = previous
+            calls.clear()
+        }
+    }
+
+    @Test fun contextOnlyInitializerRunsOnlyWhenContextConfigured() {
+        val previous = Utils.context
+        try {
+            val app = App()
+            Shell.Builder.create().setInitializers(ContextOnly::class.java)
+                .build(ProcessBuilder("/bin/sh").start()).close()
+            assertTrue(calls.isEmpty())
+
+            Shell.Builder.create().setContext(app).setInitializers(ContextOnly::class.java)
+                .build(ProcessBuilder("/bin/sh").start()).close()
+            assertEquals(listOf<Context?>(app), calls)
+        } finally {
+            Utils.context = previous
+            calls.clear()
+        }
+    }
+
+    @Test fun superOnInitWithContextDelegatesToLegacyOnce() {
+        val previous = Utils.context
+        try {
+            val app = App()
+            Shell.Builder.create().setContext(app).setInitializers(DelegatingBoth::class.java)
+                .build(ProcessBuilder("/bin/sh").start()).close()
+            assertEquals(listOf<Context?>(app, null), calls)
         } finally {
             Utils.context = previous
             calls.clear()
