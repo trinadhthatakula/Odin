@@ -95,3 +95,16 @@ The workflow maps each to the matching `ORG_GRADLE_PROJECT_*` Gradle property:
 
 To switch the trigger to a different branch (e.g. `main`) or to tag-based releases, edit the `on:`
 block in `.github/workflows/publish.yml`.
+
+## Provenance and GitHub release notes
+
+The production workflow attests the release AAR only after the Maven publishing task succeeds.
+If attestation fails, check Central before retrying because the version may already be published.
+Download the published AAR from Central and verify the bytes with
+`gh attestation verify <path-to-aar> --repo trinadhthatakula/Odin`.
+Investigate any mismatch before announcing the release.
+
+After creating the approved version tag, run **Actions → Draft release notes**
+on main with the existing tag. Review the generated draft, add migration notes
+and attach any assets before publishing. Immutable releases lock published assets
+and their tags. Drafting does not publish to Maven or create a tag.

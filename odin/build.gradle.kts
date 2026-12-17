@@ -4,6 +4,7 @@ import kotlinx.validation.KotlinApiCompareTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
+    alias(libs.plugins.dokka)
     alias(libs.plugins.android.library)
     alias(libs.plugins.vanniktech.maven.publish)
     alias(libs.plugins.binary.compatibility.validator)
@@ -140,5 +141,14 @@ mavenPublishing {
             connection.set("scm:git:https://github.com/trinadhthatakula/Odin.git")
             developerConnection.set("scm:git:ssh://git@github.com/trinadhthatakula/Odin.git")
         }
+    }
+}
+
+// AGP built-in Kotlin does not register the conventional Kotlin source set.
+dokka {
+    dokkaSourceSets.register("odinMain") {
+        sourceRoots.from("src/main/java")
+        classpath.from(configurations.named("releaseCompileClasspath"))
+        classpath.from(androidComponents.sdkComponents.bootClasspath)
     }
 }
