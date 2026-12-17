@@ -4,7 +4,7 @@ agp = "9.5.3"
 # so the Kotlin compiler version is the one AGP bundles. Do not add a kotlin plugin/version unless
 # a version-specific compile error forces an explicit pin.
 compileSdk = "37"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 kotlinxCoroutines = "1.11.0"
 kotlinxCoroutinesTest = "1.11.0"
 vanniktechMavenPublish = "0.37.0"
