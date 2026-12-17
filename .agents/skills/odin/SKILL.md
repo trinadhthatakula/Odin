@@ -5,9 +5,9 @@ description: Integrate or migrate the Odin Android root-shell and RootService li
 
 # Odin integration
 
-Coordinate: `com.trinadhthatakula:odin:1.1.0`. Packages: `com.valhalla.superuser` (core),
+Coordinate: `com.trinadhthatakula:odin:1.2.0`. Packages: `com.valhalla.superuser` (core),
 `com.valhalla.superuser.ktx` (coroutines/repository), `com.valhalla.superuser.ipc` (RootService).
-Odin is Android-only, minSdk 24; 1.1.0 has JVM 21 bytecode. Verify the consumer's Android build
+Odin is Android-only, minSdk 24; 1.2.0 has JVM 21 bytecode. Verify the consumer's Android build
 toolchain can consume it. A multiplatform app integrates Odin in its Android source set.
 Root comes from the app's authorization through Magisk/KernelSU/etc.; adb root proves nothing
 about app authorization. Odin does not grant Android runtime or special-access permissions.
@@ -66,7 +66,7 @@ Do not declare revocation from arbitrary command failure or a permission-denied 
 Startup publishes only after handshake/initializers complete under one builder deadline.
 Initializers must cooperate with interruption; arbitrary non-cooperative application code cannot
 be forcibly stopped safely. One cancelled waiter does not cancel shared startup or refresh.
-For builds with `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)` (post-1.1.0),
+For builds with `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)` (1.2.0 or later),
 configure `setContext` in `Application.onCreate()` before first shell access; see
 [shell recipes](references/shell-recipes.md#context-aware-shell-initialization) and `docs/MIGRATION.md`.
 

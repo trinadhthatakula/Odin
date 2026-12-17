@@ -6,7 +6,7 @@ Kotlin-first root shell + `RootService` IPC for Android — inspired by [topjohn
 
 ```kotlin
 dependencies {
-    implementation("com.trinadhthatakula:odin:1.1.0")
+    implementation("com.trinadhthatakula:odin:1.2.0")
 }
 ```
 
@@ -14,7 +14,7 @@ Requires `minSdk 24`. Published through Maven Central.
 
 ## Usage
 
-For the upcoming context APIs, see the [migration guide](docs/MIGRATION.md)
+For the context APIs introduced in 1.2.0, see the [migration guide](docs/MIGRATION.md)
 and the [agent skill](#agent-skill).
 
 ```kotlin

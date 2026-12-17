@@ -1,4 +1,4 @@
-# Shell recipes for Odin 1.1.0
+# Shell recipes for Odin 1.2.0
 
 ## Repository and results
 
@@ -130,7 +130,7 @@ An indefinite stream on the shared shell needs a separate lifetime/shutdown/memo
 
 ## Context-aware shell initialization
 
-Builds after 1.1.0 add `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)`.
+Odin 1.2.0 adds `Builder.setContext(Context)` and `Initializer.onInit(Context, Shell)`.
 Verify the resolved artifact includes both methods before using them. Configure the default
 builder once in `Application.onCreate()` after `super.onCreate()` and before first shell access
 (check startup `ContentProvider`s too), preserving existing flags, timeouts, commands and

@@ -1,7 +1,7 @@
 # Migrating to context-aware initialization
 
-These APIs are on the development branch. Use a local build or a release containing
-both methods. The 1.1.0 dependency in the README predates them.
+Odin 1.2.0 adds both context APIs. Upgrade the Android dependency to
+`com.trinadhthatakula:odin:1.2.0` before using them.
 
 ## Existing apps
 

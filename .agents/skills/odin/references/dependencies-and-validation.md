@@ -3,10 +3,10 @@
 ## Published dependency
 
 Add `mavenCentral()` to the existing dependency repository block and pin
-`implementation("com.trinadhthatakula:odin:1.1.0")` or a catalog alias in the Android module.
+`implementation("com.trinadhthatakula:odin:1.2.0")` or a catalog alias in the Android module.
 Keep repositories consistent with `repositoriesMode`. Do not add JitPack for Odin or transplant
 Odin's AGP/compileSdk into another app. Check the resolved artifact's JVM/Kotlin/Android metadata
-against the toolchain. 1.1.0 requires minSdk 24 and uses JVM 21 bytecode; diagnose compiler
+against the toolchain. 1.2.0 requires minSdk 24 and uses JVM 21 bytecode; diagnose compiler
 mismatches instead of guessing APIs.
 
 For libsu/older Odin migration, inspect initializer, callback, cwd/export, stream, stderr and IPC
@@ -20,7 +20,7 @@ immutable ktx `ShellResult`. Do not globally isolate stateful jobs or jobs needi
 Use a unique candidate instead of overwriting a released coordinate:
 
 ```sh
-JAVA_HOME=/path/to/jdk21 ./gradlew publishToMavenLocal -PVERSION_NAME=1.1.0-my-change-SNAPSHOT
+JAVA_HOME=/path/to/jdk21 ./gradlew publishToMavenLocal -PVERSION_NAME=1.2.0-my-change-SNAPSHOT
 ```
 
 Scope local resolution to that exact coordinate/version in the consumer's settings:
@@ -46,7 +46,7 @@ Override the Android module's dependency only when the property exists:
 ```kotlin
 val odinLocalVersion = providers.gradleProperty("odinLocalVersion").orNull
 dependencies {
-    implementation("com.trinadhthatakula:odin:${odinLocalVersion ?: "1.1.0"}")
+    implementation("com.trinadhthatakula:odin:${odinLocalVersion ?: "1.2.0"}")
 }
 ```
 
@@ -56,7 +56,7 @@ other apps implement their own equivalent. Confirm the dependency:
 
 ```sh
 ./gradlew :app:dependencyInsight --dependency com.trinadhthatakula:odin \
-  --configuration debugRuntimeClasspath -PodinLocalVersion=1.1.0-my-change-SNAPSHOT
+  --configuration debugRuntimeClasspath -PodinLocalVersion=1.2.0-my-change-SNAPSHOT
 ```
 
 Use the actual module/variant configuration (Thor uses `fossDebugRuntimeClasspath`). After an
@@ -84,8 +84,8 @@ The local `Odin_Magisk_API36_1` AVD is SDK full 36.1, Magisk 30.7, ARM64/16 KB, 
 It is useful evidence, not a prerequisite for another app or proof of all managers. Restore host
 policy/adbd fixture changes and consult the consumer's existing tests for invocation.
 
-Public 1.1.0 source and artifact references:
+Public 1.2.0 source and artifact references:
 
-- https://github.com/trinadhthatakula/Odin/tree/1741da74bd0154d984eb780b2cbd1a02b0d3e1ac
-- https://github.com/trinadhthatakula/Odin/blob/1741da74bd0154d984eb780b2cbd1a02b0d3e1ac/odin/api/odin.api
-- https://repo.maven.apache.org/maven2/com/trinadhthatakula/odin/1.1.0/
+- https://github.com/trinadhthatakula/Odin/tree/v1.2.0
+- https://github.com/trinadhthatakula/Odin/blob/v1.2.0/odin/api/odin.api
+- https://repo.maven.apache.org/maven2/com/trinadhthatakula/odin/1.2.0/
