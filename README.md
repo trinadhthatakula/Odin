@@ -15,7 +15,7 @@ Requires `minSdk 24`. Published through Maven Central.
 ## Usage
 
 For the upcoming context APIs, see the [migration guide](docs/MIGRATION.md)
-and [Odin integration skill](.claude/skills/odin/SKILL.md).
+and the [agent skill](#agent-skill).
 
 ```kotlin
 // Inject ShellRepository (e.g. via Koin/Hilt) or construct RealShellRepository().
@@ -50,10 +50,29 @@ termination acknowledgement, and `refreshRootAvailability()`. Existing persisten
 shell-state and coroutine-cancellation semantics. See [lifecycle usage](docs/USAGE.md#isolated-jobs-and-cancellation)
 for termination scope, output behavior, and root-refresh outcomes.
 
-Agents integrating Odin can use [.claude/skills/odin/SKILL.md](.claude/skills/odin/SKILL.md).
-Run `python3 scripts/install-integration-skill.py` to install it into common agent skill directories.
-The installer copies the complete skill package, including shell, RootService and artifact-validation
-references. Agents can invoke `$odin` from another app checkout; automatic discovery is enabled.
+## Agent skill
+
+The [Odin skill](.agents/skills/odin/SKILL.md) helps coding agents add Odin to a new
+Android project or migrate an existing integration. It covers dependency compatibility,
+context-aware initializers, shell cancellation, root availability, RootService IPC
+and validation on Android devices.
+
+Agents that discover project skills under `.agents/skills` can use it directly here.
+To install the complete skill in another project, run this from the Odin repository
+and replace the example path with your app's directory.
+
+```sh
+python3 scripts/install-integration-skill.py /path/to/app/.agents/skills
+```
+
+Omit the path to install into common user-level agent directories. If your agent
+doesn't discover skills automatically, point it to `.agents/skills/odin/SKILL.md`
+in the app project after installation.
+
+Example prompts for agents that support `$odin`:
+
+- “Use $odin to integrate Odin into this Android app using its existing dependency injection setup.”
+- “Use $odin to check whether our Odin version supports context-aware initializers and migrate our builders while preserving existing callbacks.”
 
 ## License
 

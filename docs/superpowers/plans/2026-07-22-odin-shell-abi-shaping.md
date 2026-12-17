@@ -28,7 +28,7 @@
 - Create `odin/src/test/java/com/valhalla/superuser/ktx/ShellResultMappingTest.kt`, `ExecTest.kt`, `AsFlowTest.kt` — JVM unit tests.
 - Modify `ktx/ShellRepository.kt` (exec + deprecations + runInternal fix), `ktx/ShellExtensions.kt` (await fix + asFlow reshape + lambdas), `Shell.kt` (`fun interface`s + `Shell.Result` accessors), `CallbackList.kt` (ctor visibility).
 - Modify `odin/build.gradle.kts` (explicitApi + BCV plugin + test deps), `gradle/libs.versions.toml` (BCV + junit), `.github/workflows/pr-ci.yml` (apiCheck).
-- Create `odin/api/odin.api` (BCV dump), `docs/USAGE.md`, `.claude/skills/odin/SKILL.md`; modify `README.md`.
+- Create `odin/api/odin.api` (BCV dump), `docs/USAGE.md`, `.agents/skills/odin/SKILL.md`; modify `README.md`.
 
 ---
 
@@ -624,12 +624,12 @@ git add -A && git commit -m "docs: README Usage + docs/USAGE.md (exec/ShellResul
 ### Task 6: `odin` agent skill + sync
 
 **Files:**
-- Create: `.claude/skills/odin/SKILL.md`
+- Create: `.agents/skills/odin/SKILL.md`
 - Create (sync copies): `~/.claude/skills/odin/SKILL.md`, `~/.codex/skills/odin/SKILL.md`, `~/.gemini/skills/odin/SKILL.md`, `~/.gemini/config/skills/odin/SKILL.md`, `~/.cursor/skills/odin/SKILL.md`
 
 **Interfaces:** documents the public API from Tasks 1–4 for AI agents building apps with Odin.
 
-- [ ] **Step 1: Author `.claude/skills/odin/SKILL.md`**
+- [ ] **Step 1: Author `.agents/skills/odin/SKILL.md`**
 
 Mirror the STRUCTURE of `/Users/trinadhthatakula/StudioProjects/Asgard/.claude/skills/asgard-ui/SKILL.md`. Required frontmatter:
 ```markdown
@@ -648,7 +648,7 @@ Body sections (mirroring asgard-ui): (1) intro + coordinate `com.trinadhthatakul
 - [ ] **Step 2: Sync the skill to the 5 agent dirs**
 
 ```bash
-SRC=/Users/trinadhthatakula/StudioProjects/Odin/.claude/skills/odin/SKILL.md
+SRC=/Users/trinadhthatakula/StudioProjects/Odin/.agents/skills/odin/SKILL.md
 for d in "$HOME/.claude/skills/odin" "$HOME/.codex/skills/odin" "$HOME/.gemini/skills/odin" "$HOME/.gemini/config/skills/odin" "$HOME/.cursor/skills/odin"; do
   mkdir -p "$d" && cp "$SRC" "$d/SKILL.md"
 done
@@ -660,7 +660,7 @@ Expected: all 5 paths listed (synced).
 
 ```bash
 cd /Users/trinadhthatakula/StudioProjects/Odin
-git add .claude/skills/odin/SKILL.md && git commit -m "docs(skill): add odin consumer-integration agent skill (synced to claude/codex/gemini/cursor)"
+git add .agents/skills/odin/SKILL.md && git commit -m "docs(skill): add odin consumer-integration agent skill (synced to claude/codex/gemini/cursor)"
 ```
 
 ---

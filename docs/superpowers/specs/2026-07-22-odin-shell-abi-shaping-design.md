@@ -79,7 +79,7 @@ Freeze a clean, documented, coroutine-first public API for Odin 1.0.0: a lossles
 - **User-facing usage docs:** expand `README.md` with a concise **Usage** section (add-dep + the core coroutine calls) and add `docs/USAGE.md` covering: `getShellAwait`/`isRootGranted`, `exec()`/`ShellResult`, `asFlow()`/`ShellLine` (incl. the cancel contract), `fastCmd` helpers, the `RootService` pattern, and a **`runCommand`/`runCommands` → `exec()` migration** subsection.
 
 ### G. `odin` agent skill
-- **Canonical source:** `Odin/.claude/skills/odin/SKILL.md` (mirrors `Asgard/.claude/skills/asgard-ui/SKILL.md`).
+- **Canonical source:** `Odin/.agents/skills/odin/SKILL.md` (mirrors `Asgard/.claude/skills/asgard-ui/SKILL.md`).
 - **Content:** a consumer-integration skill for building apps *with* Odin — frontmatter (`name: odin` + a trigger description mentioning `com.trinadhthatakula:odin`, root shell, RootService, `exec`, `ShellResult`, `asFlow`), then: add-the-dependency, core rules (root-shell/persistent-pipe model, coroutine-first API, Java-interop, minSdk 24), the API reference (`getShellAwait`, `isRootGranted`, `exec`/`ShellResult`, `asFlow`/`ShellLine`, `fastCmd`, `RootService`), recipes, and gotchas (never-throws `exec` + `JOB_NOT_EXECUTED`; `asFlow` cancel contract; the deprecated `runCommand`/`runCommands`). Targets Odin 1.0.x.
 - **Sync:** copy the canonical skill to the same agent dirs `asgard-ui` uses — `~/.claude/skills/odin/`, `~/.codex/skills/odin/`, `~/.gemini/skills/odin/`, `~/.gemini/config/skills/odin/`, `~/.cursor/skills/odin/`.
 
