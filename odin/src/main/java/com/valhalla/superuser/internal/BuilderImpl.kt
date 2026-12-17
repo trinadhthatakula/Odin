@@ -10,6 +10,7 @@ import java.lang.reflect.Constructor
 @RestrictTo(RestrictTo.Scope.LIBRARY)
 internal class BuilderImpl : Shell.Builder() {
 
+    var initializerContext: android.content.Context? = null
     var timeout: Long = 20
     private var flags = 0
     private var initializers: Array<Shell.Initializer?>? = null
@@ -123,8 +124,11 @@ internal class BuilderImpl : Shell.Builder() {
         }
         StartupAttempt.current.get()!!.provisional = shell
         if (initializers != null) {
+            val context = initializerContext
             for (init in initializers) {
-                if (init != null && !init.onInit(shell)) {
+                if (init == null) continue
+                val success = if (context == null) init.onInit(shell) else init.onInit(context, shell)
+                if (!success) {
                     shell.close()
                     StartupAttempt.current.get()!!.provisional = null
                     throw NoShellException("Unable to init shell")

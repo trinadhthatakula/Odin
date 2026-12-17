@@ -142,6 +142,7 @@ public abstract class com/valhalla/superuser/Shell$Builder {
 	public abstract fun build (Ljava/lang/Process;)Lcom/valhalla/superuser/Shell;
 	public final fun build ([Ljava/lang/String;)Lcom/valhalla/superuser/Shell;
 	public abstract fun setCommands ([Ljava/lang/String;)Lcom/valhalla/superuser/Shell$Builder;
+	public final fun setContext (Landroid/content/Context;)Lcom/valhalla/superuser/Shell$Builder;
 	public abstract fun setFlags (I)Lcom/valhalla/superuser/Shell$Builder;
 	public final fun setInitializers ([Ljava/lang/Class;)Lcom/valhalla/superuser/Shell$Builder;
 	public abstract fun setTimeout (J)Lcom/valhalla/superuser/Shell$Builder;
@@ -172,6 +173,7 @@ public abstract interface class com/valhalla/superuser/Shell$GetShellCallback {
 
 public class com/valhalla/superuser/Shell$Initializer {
 	public fun <init> ()V
+	public fun onInit (Landroid/content/Context;Lcom/valhalla/superuser/Shell;)Z
 	public fun onInit (Lcom/valhalla/superuser/Shell;)Z
 }
 

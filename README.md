@@ -14,6 +14,9 @@ Requires `minSdk 24`. Published through Maven Central.
 
 ## Usage
 
+For the upcoming context APIs, see the [migration guide](docs/MIGRATION.md)
+and [Android integration skill](skills/odin-android/SKILL.md).
+
 ```kotlin
 // Inject ShellRepository (e.g. via Koin/Hilt) or construct RealShellRepository().
 val shell: ShellRepository = RealShellRepository()

@@ -2,6 +2,7 @@
 
 package com.valhalla.superuser
 
+import android.content.Context
 import androidx.annotation.IntDef
 import com.valhalla.superuser.internal.BuilderImpl
 import com.valhalla.superuser.internal.ShellImpl
@@ -162,6 +163,14 @@ public abstract class Shell : Closeable {
      * Do not subclass this class! Use [.create] to get a new Builder object.
      */
     public abstract class Builder {
+        /**
+         * Supply application context for this builder's initializers and immediately
+         * configure Odin's process-wide context. Call before building any shells.
+         */
+        public fun setContext(context: Context): Builder = apply {
+            (this as BuilderImpl).initializerContext = Utils.setContext(context)
+        }
+
         internal var utils: Utils? = null
 
         /**
@@ -412,6 +421,13 @@ public abstract class Shell : Closeable {
      * shell is created.
      */
     public open class Initializer {
+        /**
+         * Called only for builders configured with [Builder.setContext].
+         * Delegates to the original callback by default. Returning false aborts startup.
+         */
+        public open fun onInit(context: Context, shell: Shell): Boolean = onInit(shell)
+
+
         /**
          * Called when a new shell is constructed.
          * @param shell the newly constructed shell.

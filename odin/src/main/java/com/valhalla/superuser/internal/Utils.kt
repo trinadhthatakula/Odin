@@ -18,7 +18,7 @@ import java.util.Collections
 import java.util.Objects
 
 // StaticFieldLeak: `context` intentionally holds the process-lived application context — setContext()
-// walks to applicationContext, getContext() falls back to ActivityThread.currentApplication(), and in
+// uses applicationContext, getContext() falls back to ActivityThread.currentApplication(), and in
 // the root server process it is that process's own package context. It never references an
 // Activity/View, so this process-global singleton (for a root-shell library) cannot leak one.
 // Suppressed at object scope because lint anchors the report on the object declaration.
@@ -29,6 +29,7 @@ internal object Utils {
     private var synchronizedCollectionClass: Class<*>? = null
     private var currentRootState = -1
 
+    @Volatile
     @JvmField
     var context: Context? = null
 
@@ -67,15 +68,14 @@ internal object Utils {
     }
 
     @JvmStatic
-    fun setContext(c: Context) {
-        var tempContext = getContextImpl(c)
-        val app = tempContext.applicationContext
-        if (app != null) {
-            tempContext = app
-        }
-        context = getContextImpl(tempContext)
+    @Synchronized
+    fun setContext(c: Context): Context {
+        val app = requireNotNull(c.applicationContext) { "Application context unavailable" }
+        context = app
+        return app
     }
 
+    @Synchronized
     @SuppressLint("PrivateApi")
     @JvmStatic
     fun getContext(): Context {
