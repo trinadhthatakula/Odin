@@ -76,7 +76,7 @@ Example prompts for agents that support `$odin`:
 
 ## Follow-ups
 
-- **NIO file system** — intended to release as a separate artifact in the near future - `odin-nio`.
+- **NIO file system** is intended to release as a separate artifact in the near future — `odin-nio`. [Implementation plan](docs/follow-ups/odin-nio.md)
 
 ## Community
 
