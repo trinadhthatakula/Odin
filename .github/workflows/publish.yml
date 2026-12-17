@@ -10,6 +10,8 @@ concurrency:
 
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
   publish:
@@ -29,6 +31,11 @@ jobs:
 
       - name: Verify release
         run: ./gradlew :odin:testDebugUnitTest :odin:lintDebug :odin:assembleRelease :odin:apiCheck --stacktrace
+
+      - name: Attest release AAR
+        uses: actions/attest@v4
+        with:
+          subject-path: odin/build/outputs/aar/odin-release.aar
 
       - name: Publish to Maven Central
         run: ./gradlew publishToMavenCentral --no-configuration-cache --stacktrace

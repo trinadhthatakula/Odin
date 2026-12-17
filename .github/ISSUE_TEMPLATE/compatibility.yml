@@ -1,0 +1,30 @@
+name: Compatibility report
+description: Describe a reproducible compatibility report.
+body:
+- type: markdown
+  attributes:
+    value: Remove private data from logs. Use private reporting for security concerns.
+- type: textarea
+  id: detail0
+  attributes:
+    label: Odin version and device or build environment
+  validations:
+    required: true
+- type: textarea
+  id: detail1
+  attributes:
+    label: Android version or AGP, Gradle and JDK versions
+  validations:
+    required: true
+- type: textarea
+  id: detail2
+  attributes:
+    label: Last working combination, if known
+  validations:
+    required: false
+- type: textarea
+  id: detail3
+  attributes:
+    label: Steps and observed incompatibility
+  validations:
+    required: true

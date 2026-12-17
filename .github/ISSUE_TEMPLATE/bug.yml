@@ -1,0 +1,24 @@
+name: Bug report
+description: Describe a reproducible bug report.
+body:
+- type: markdown
+  attributes:
+    value: Remove private data from logs. Use private reporting for security concerns.
+- type: textarea
+  id: detail0
+  attributes:
+    label: Odin version and Android API level
+  validations:
+    required: true
+- type: textarea
+  id: detail1
+  attributes:
+    label: Minimal steps to reproduce
+  validations:
+    required: true
+- type: textarea
+  id: detail2
+  attributes:
+    label: Expected and actual behavior
+  validations:
+    required: true

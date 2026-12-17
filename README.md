@@ -74,6 +74,13 @@ Example prompts for agents that support `$odin`:
 - “Use $odin to integrate Odin into this Android app using its existing dependency injection setup.”
 - “Use $odin to check whether our Odin version supports context-aware initializers and migrate our builders while preserving existing callbacks.”
 
+## Community
+
+Ask questions in [Discussions](https://github.com/trinadhthatakula/Odin/discussions)
+or [file an issue](https://github.com/trinadhthatakula/Odin/issues/new/choose).
+See the [contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md)
+and [private reporting instructions](.github/SECURITY.md).
+
 ## License
 
 Odin is licensed under the **Apache License 2.0** (see [`LICENSE`](LICENSE)), with credit to [libsu](https://github.com/topjohnwu/libsu) (also Apache-2.0), which inspired its design.

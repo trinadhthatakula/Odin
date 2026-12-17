@@ -1,0 +1,24 @@
+name: Feature request
+description: What problem are you solving?
+body:
+- type: markdown
+  attributes:
+    value: Remove private data from logs. Use private reporting for security concerns.
+- type: textarea
+  id: detail0
+  attributes:
+    label: What problem are you solving?
+  validations:
+    required: true
+- type: textarea
+  id: detail1
+  attributes:
+    label: Proposed behavior
+  validations:
+    required: true
+- type: textarea
+  id: detail2
+  attributes:
+    label: Alternatives and compatibility considerations
+  validations:
+    required: true

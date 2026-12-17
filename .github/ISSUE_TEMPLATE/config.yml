@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and integration help
+    url: https://github.com/trinadhthatakula/Odin/discussions
+    about: Ask the community about using Odin.
+  - name: Private security report
+    url: https://github.com/trinadhthatakula/Odin/security/advisories/new
+    about: Report security concerns privately.

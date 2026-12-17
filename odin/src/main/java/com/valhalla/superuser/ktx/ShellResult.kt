@@ -3,7 +3,7 @@ package com.valhalla.superuser.ktx
 import com.valhalla.superuser.Shell
 
 /**
- * Lossless, immutable result of a shell command run via [exec].
+ * Lossless, immutable result of a shell command run via `exec()`.
  *
  * @property code the exit code of the last command (0..255), or [JOB_NOT_EXECUTED] (-1) if the job
  *   could not run at all (dead shell / broken pipe).
