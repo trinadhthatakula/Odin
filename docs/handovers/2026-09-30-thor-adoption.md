@@ -23,7 +23,7 @@ were tested through app authority on Magisk SDK36.1; physical API36 root passed 
 deadline tests during Maven Local acceptance. See [validation](../testing/2026-09-30-lifecycle-validation.md)
 for exact evidence and limitations. Thor original checkout remains at `d24b97e6`, clean.
 
-The reusable [Odin skill](../../.claude/skills/odin/SKILL.md) supports other Android apps and contains
+The reusable [Odin skill](../../.agents/skills/odin/SKILL.md) supports other Android apps and contains
 portable recipes for repository use, quoting, isolated ownership/cancellation, typed refresh,
 finite streaming, RootService/AIDL and candidate/Central validation. Install the entire package
 with `python3 scripts/install-integration-skill.py`; invoke `$odin` from the target app checkout.

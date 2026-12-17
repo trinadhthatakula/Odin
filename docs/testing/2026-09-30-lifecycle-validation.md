@@ -49,7 +49,7 @@ Limits: deliberately detached/process-group-changing descendants and non-coopera
 
 ## Portable integration skill verification
 
-- Canonical `.claude/skills/odin/` now includes shell recipes, RootService and dependency/validation
+- Canonical `.agents/skills/odin/` now includes shell recipes, RootService and dependency/validation
   references, plus Codex display metadata. Full package installed and byte-verified in Codex,
   Claude, shared `.agents` and both configured Gemini roots; automatic discovery stays enabled.
 - Skill frontmatter validator passed. Kotlin/AIDL examples were compiled against Central 1.1.0

@@ -7,7 +7,7 @@ import shutil
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('directories', nargs='*', type=Path, help='Agent skill roots; defaults to common user roots')
 args = parser.parse_args()
-source = Path(__file__).resolve().parents[1] / '.claude' / 'skills' / 'odin'
+source = Path(__file__).resolve().parents[1] / '.agents' / 'skills' / 'odin'
 roots = args.directories or [Path.home() / p for p in ('.codex/skills', '.claude/skills', '.agents/skills', '.gemini/skills', '.gemini/config/skills')]
 for root in roots:
     target = root.expanduser().resolve() / 'odin'
